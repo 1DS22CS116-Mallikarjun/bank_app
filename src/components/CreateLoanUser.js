@@ -7,7 +7,6 @@ const CreateLoanUser = ({ onBack }) => {
     gender: '', maritalStatus: '', aadharNumber: '', panNumber: '', voterIdNumber: '',
     mobileNumber: '', alternateMobile: '', email: '', occupation: '', monthlyIncome: '',
     addressLine1: '', addressLine2: '', city: '', state: '', pincode: '',
-    bankName: '', accountNumber: '', ifscCode: '', branchName: '',
     loanType: '', loanAmount: '', loanTenure: '', purpose: ''
   });
 
@@ -43,9 +42,6 @@ const CreateLoanUser = ({ onBack }) => {
         if (!formData.pincode) newErrors.pincode = 'Pincode is required';
         break;
       case 3:
-        if (!formData.bankName) newErrors.bankName = 'Bank name is required';
-        if (!formData.accountNumber) newErrors.accountNumber = 'Account number is required';
-        if (!formData.ifscCode) newErrors.ifscCode = 'IFSC code is required';
         if (!formData.loanType) newErrors.loanType = 'Loan type is required';
         if (!formData.loanAmount) newErrors.loanAmount = 'Loan amount is required';
         if (!formData.loanTenure) newErrors.loanTenure = 'Loan tenure is required';
@@ -220,6 +216,10 @@ const CreateLoanUser = ({ onBack }) => {
             name="alternateMobile"
             value={formData.alternateMobile}
             onChange={handleInputChange}
+            maxLength
+            name="alternateMobile"
+            value={formData.alternateMobile}
+            onChange={handleInputChange}
             maxLength="10"
           />
         </div>
@@ -294,54 +294,7 @@ const CreateLoanUser = ({ onBack }) => {
 
   const renderStep3 = () => (
     <div className="form-step">
-      <h3>Bank & Loan Information</h3>
-      <div className="form-row">
-        <div className="form-group">
-          <label>Bank Name *</label>
-          <input
-            type="text"
-            name="bankName"
-            value={formData.bankName}
-            onChange={handleInputChange}
-            className={errors.bankName ? 'error' : ''}
-          />
-          {errors.bankName && <span className="error-message">{errors.bankName}</span>}
-        </div>
-        <div className="form-group">
-          <label>Account Number *</label>
-          <input
-            type="text"
-            name="accountNumber"
-            value={formData.accountNumber}
-            onChange={handleInputChange}
-            className={errors.accountNumber ? 'error' : ''}
-          />
-          {errors.accountNumber && <span className="error-message">{errors.accountNumber}</span>}
-        </div>
-      </div>
-      <div className="form-row">
-        <div className="form-group">
-          <label>IFSC Code *</label>
-          <input
-            type="text"
-            name="ifscCode"
-            value={formData.ifscCode}
-            onChange={handleInputChange}
-            maxLength="11"
-            className={errors.ifscCode ? 'error' : ''}
-          />
-          {errors.ifscCode && <span className="error-message">{errors.ifscCode}</span>}
-        </div>
-        <div className="form-group">
-          <label>Branch Name</label>
-          <input
-            type="text"
-            name="branchName"
-            value={formData.branchName}
-            onChange={handleInputChange}
-          />
-        </div>
-      </div>
+      <h3>Loan Information</h3>
       <div className="form-row">
         <div className="form-group">
           <label>Loan Type *</label>

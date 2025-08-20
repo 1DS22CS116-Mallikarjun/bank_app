@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import './NavBar.css';
 
-const NavBar = ({ onLogout, userName = 'DEVARAJ' }) => {
+const NavBar = ({ onLogout, userName = 'DEVARAJ', onNavigate }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  const toggleDropdown = () => {
-    setIsDropdownOpen(!isDropdownOpen);
-  };
-
-  const closeDropdown = () => {
-    setIsDropdownOpen(false);
-  };
+  const toggleDropdown = () => setIsDropdownOpen(!isDropdownOpen);
+  const closeDropdown = () => setIsDropdownOpen(false);
 
   const handleLogout = () => {
-    onLogout();
     closeDropdown();
+    if (onLogout) onLogout();
+  };
+
+  const handleProfile = () => {
+    closeDropdown();
+    if (onNavigate) onNavigate('profile'); // This will redirect to Profile component
   };
 
   return (
@@ -36,7 +36,7 @@ const NavBar = ({ onLogout, userName = 'DEVARAJ' }) => {
 
         {/* Center - Vaibhavanidhi name */}
         <div className="navbar-center">
-          <h1 className="bank-name">VAIBHAVANIDHI</h1>
+          <h1 className="bank-name">Welcome</h1>
           <p className="bank-subtitle">Cooperative Bank Limited</p>
         </div>
 
@@ -54,7 +54,7 @@ const NavBar = ({ onLogout, userName = 'DEVARAJ' }) => {
             
             {isDropdownOpen && (
               <div className="user-dropdown-menu">
-                <div className="dropdown-item">
+                <div className="dropdown-item" onClick={handleProfile}>
                   <span className="dropdown-icon">👤</span>
                   Profile
                 </div>
@@ -80,4 +80,5 @@ const NavBar = ({ onLogout, userName = 'DEVARAJ' }) => {
   );
 };
 
-export default NavBar; 
+export default NavBar;
+
